@@ -1,23 +1,20 @@
-# FINAL eval baselines config — Leonard FINAL_EVAL_SUITE_RECIPE.md (2026-09-16)
-# CPU scoring scaffold only. No train. No invented beat-this floats.
-# IC lists / year integers land after archive audit + FINAL_EVAL_PROTOCOL.md.
+# FINAL eval baselines — Leonard FINAL_EVAL_PROTOCOL.md (FROZEN 2026-09-21)
+# Eval only. No train. No invented floats. g1_claimable=false.
+# IC lists + hashes: docs/research/final_eval_protocol_ics.json (authoritative).
 
 schema: final_eval_baselines/v1
 recipe: docs/research/FINAL_EVAL_SUITE_RECIPE.md
 call: docs/research/FINAL_EVAL_SUITE_CALL.md
-claim_level: pending_final_protocol   # not interim_era5; not G1
+protocol_doc: docs/research/FINAL_EVAL_PROTOCOL.md
+claim_level: pending_final_bars   # not interim_era5; not G1
 g1_claimable: false
 
 region:
-  # Locked Nepal box 26–31N / 80–89E
   lat_south: 26.0
   lat_north: 31.0
   lon_west: 80.0
   lon_east: 89.0
 
-# Wind-vector definition LOCKED (same as living v1_3_joint):
-#   per-lead: sqrt( mean_over_valid_grid( (u_err^2 + v_err^2) / 2 ) )
-#   headline: lead-mean over gate leads
 wind_vector:
   formula: "sqrt(mean((u_err^2 + v_err^2)/2))"
   pool: grid_then_lead_mean
@@ -29,32 +26,44 @@ leads:
   report_h: [24, 48, 72, 96, 120]
 
 variables_out: [t2m, u10m, v10m]
+variables_in: [t2m, u10m, v10m]
 
-# Year slots TBD after CDS archive audit — DO NOT invent years here
+# LOCKED by FINAL_EVAL_PROTOCOL.md — 2026 excluded from gated splits
 year_split:
-  status: TODO_PENDING_ARCHIVE_AUDIT
-  train: []          # longest contiguous verified CDS years before val
-  val: []            # >= 1 full held-out calendar year
-  test: []           # >= 2 held-out years
-  interim_legacy_bridge:   # thick-2 continuity only (not FINAL claim)
+  status: LOCKED_FINAL_EVAL_PROTOCOL
+  train: [1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989,
+          1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999,
+          2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009,
+          2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
+  val: [2020, 2021]
+  test: [2022, 2023, 2024, 2025]
+  exclude_from_gated_splits: [2026]
+  interim_legacy_bridge:
     train: [2018, 2019, 2020, 2021]
     val: [2022]
     test: [2023, 2024]
 
-# PLACEHOLDER IC lists — empty until FINAL_EVAL_PROTOCOL.md lands
-# When filled: hash sha256 of sorted IC IDs into protocol file before scoring
+# Authoritative IC lists live in protocol JSON (hash-verified on load)
 ics:
-  status: TODO_PENDING_FINAL_EVAL_PROTOCOL
-  train_ids: []
+  status: LOCKED_FINAL_EVAL_PROTOCOL
+  protocol_json: ~/fourcastnet/docs/research/final_eval_protocol_ics.json
+  # train_ids / val_ids / test_ids loaded from JSON at runtime
+  train_ids: []   # filled by scorer from protocol_json
   val_ids: []
   test_ids: []
+  expected_hashes_sha256:
+    train: e119c288bfca9d170a1692cbc566948e3d21797d727b4b060f8c418c6ce9d86d
+    val: 42bffc2e3cad252a0b8217e6a2f8919e4b681aa17554a2c8591bee04a4b4c403
+    test: bd50f2fb85f25316fe0a90d1b92867fcb98bc4d5bc46c497169890eef4204828
   floors:
     train_min: 48
     val_min: 64
     test_min: 64
-    season_min_per_split: 8   # DJF/MAM/JJA/SON each
+    season_min_per_split: 8
   spacing_days_min: 5
   prefer_inits_utc: ["00", "12"]
+  # Baselines score val+test at minimum (recipe §8); train listed for completeness
+  score_splits: [val, test]
 
 baselines:
   raw_fcn3:
@@ -63,16 +72,15 @@ baselines:
     ckpt: null
   tier0:
     role: lightweight_adapter_reference
-    # Reuse Tier-0 elev-binned bias maps when present; path TBD on FINAL ICs
     adapter_maps: ~/fourcastnet/runs/phase0/tier0/tier0_bias_maps.nc
     residual: false
+    bias_mode: const_lead_specific   # {var}_l{HHH}_bias_const else {var}_bias_const
   living_v1_3_joint:
     role: continuity_promote_bar
     residual: true
     ckpt: ~/fourcastnet/runs/phase0/tier_a/v1_3_joint/best_residual.pt
     # DO NOT overwrite; read-only for FINAL re-score
 
-# Thick-2 legacy bridge: re-score every FINAL ckpt on interim 12/16/16 for continuity table
 legacy_bridge:
   enabled: true
   protocol: thick2_12_16_16
@@ -84,12 +92,28 @@ legacy_bridge:
 paths:
   project: ~/fourcastnet
   out_json: ~/fourcastnet/runs/phase0/final_eval/final_baselines.json
-  protocol_doc: ~/fourcastnet/docs/research/FINAL_EVAL_PROTOCOL.md   # not yet written
+  protocol_doc: ~/fourcastnet/docs/research/FINAL_EVAL_PROTOCOL.md
+  protocol_ics: ~/fourcastnet/docs/research/final_eval_protocol_ics.json
   coverage_audit: ~/fourcastnet/data/era5/coverage_audit.json
   living_results: ~/fourcastnet/runs/phase0/tier_a/v1_3_joint/tier_a_v1_3_joint_results_claim_16ic.json
+  ic_dir: ~/fourcastnet/data/final_eval_ics
+  ic_manifest: ~/fourcastnet/data/final_eval_ics/final_eval_ic_manifest.json
+  pairs_dir: ~/fourcastnet/runs/phase0/final_eval/pairs
+  elevation_mask: ~/fourcastnet/data/masks/w_R_elevation.nc
+  era5_raw_dir: ~/fourcastnet/data/era5/raw
+  g0_config: ~/fourcastnet/configs/g0_base.yaml
+  joint_config: ~/fourcastnet/configs/tier_a_v1_3_joint.yaml
+
+# Crop rollout knobs (eval; 1 member mean = deterministic seed0)
+rollout:
+  ensemble_members: 1
+  seed0: 333
+  leads_h: [24, 48, 72, 96, 120]
+  variables: [t2m, u10m, v10m, tcwv]
 
 honesty:
-  - "No FINAL train until archive audit + protocol ICs + final_baselines.json + FINAL_EVAL_BARS_CALL + Manisha."
+  - "No FINAL residual train until FINAL_EVAL_BARS_CALL + Manisha unlock."
   - "Do not invent beat-this K bars; measure then freeze."
   - "Living v1_3_joint remains interim_era5; do not relabel as FINAL/G1."
   - "Leave CDS download PID alone."
+  - "Truth = audited CDS ERA5 Nepal crop (gated years hole-free through 2025)."

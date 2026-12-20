@@ -144,7 +144,8 @@ output_dir: ~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2_train
 notes:
   parent_call: docs/research/HOLDOUT_THICK2_CALL.md
   recipe: docs/research/TIER_A_V1_2B_THICK2_TRAIN_RECIPE.md
-  status: living_residual_interim_pass_confirm_yes_idle_no_diffusion
+  status: historical_prior_living_frozen_demoted_by_v1_3_joint_promote
+  successor_living: runs/phase0/tier_a/v1_3_joint/
   parent_zs: runs/phase0/tier_a/v1_2b_thick2/
   honesty: >
     Tier-A v1.2b thick-2 retrain = same ElevCondResidualUNet as v1.2b

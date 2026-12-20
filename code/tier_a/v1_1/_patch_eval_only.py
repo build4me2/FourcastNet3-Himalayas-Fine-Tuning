@@ -306,7 +306,7 @@ new_report_update = '''    expand_tier0 = None
             "status": status,
             "zero_shot": bool(mode == "eval_only"),
             "holdout_expand": "v1" if mode == "eval_only" else None,
-            "provisional_years": True,
+            "provisional_years": False,
             "ckpt": str(ckpt_path) if mode == "eval_only" else train_info.get("best_ckpt"),
             "device": str(device),
 '''

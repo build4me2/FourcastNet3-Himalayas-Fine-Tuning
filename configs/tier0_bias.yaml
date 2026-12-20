@@ -1,10 +1,10 @@
 # Tier-0 elevation-aware bias baseline
 # GATE_RECIPE_TIER0_G0.md §2 + G0_VERIFYING_CALL.md (Leonard 2026-09-11)
-# Geo locked; years PROVISIONAL frozen (Manisha hard-lock TBD; provisional_years=true)
+# Geo locked; years HARD-LOCKED 2026-09-13 (provisional_years=false; year_split_frozen=true)
 locks:
   geo_box_frozen: true
-  years_frozen: true    # PROVISIONAL lock only — Manisha has not hard-locked
-  provisional_years: true
+  years_frozen: true    # HARD — Manisha year hard-lock 2026-09-13
+  provisional_years: false
   year_split: {train: [2018, 2019, 2020, 2021], val: [2022], test: [2023, 2024]}
   precip_in_v1: false   # Manisha: t2m/winds-first
   target: ERA5_interim
@@ -43,7 +43,7 @@ notes:
   g0_claimable: true     # Leonard G0_VERIFYING_CALL.md — PASS claimable YES
   random_ic_smoke_not_skill: true
   nepal_crop_forbidden_as_ic: true
-  year_split_frozen: true   # provisional; provisional_years=true
-  provisional_years: true
+  year_split_frozen: true   # HARD — Manisha year hard-lock 2026-09-13
+  provisional_years: false
   holdout_output_dir: ~/fourcastnet/runs/phase0/tier0_holdout
   holdout_ic_manifest: ~/fourcastnet/data/tier0_ics/tier0_ic_manifest.json

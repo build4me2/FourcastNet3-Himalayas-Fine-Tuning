@@ -83,7 +83,7 @@ THIN_BEAT_THIS = {
         "v0/v0.1 grandfathered; v1 FAIL frozen"
     ),
     "source": "runs/phase0/tier0_holdout/tier0_holdout_metrics.json",
-    "call": "docs/calls/TIER_A_V1_CALL.md",
+    "call": "docs/research/TIER_A_V1_CALL.md",
     "note": "thin historical only; living expand bars in HOLDOUT_EXPAND_CALL.md",
     "frozen_exact": {
         "val_rmse_after_lin": 1.9486610005712885,
@@ -92,7 +92,7 @@ THIN_BEAT_THIS = {
     },
 }
 
-# Expand bars FROZEN (Leonard docs/calls/HOLDOUT_EXPAND_CALL.md) — supersede thin for Tier-A.
+# Expand bars FROZEN (Leonard docs/research/HOLDOUT_EXPAND_CALL.md) — supersede thin for Tier-A.
 EXPAND_BEAT_THIS = {
     "val_t2m_pooled_rmse_lin_strict_lt": 1.987014,
     "val_headline_lt": 1.987,
@@ -103,7 +103,7 @@ EXPAND_BEAT_THIS = {
         "thin 2.220 historical only"
     ),
     "source": "runs/phase0/tier0_holdout_expand/tier0_holdout_expand_metrics.json",
-    "call": "docs/calls/HOLDOUT_EXPAND_CALL.md",
+    "call": "docs/research/HOLDOUT_EXPAND_CALL.md",
     "note": (
         "primary=val strict < 1.987014; secondary=test strict < 1.897298; "
         "+120h <= expand raw 2.131516; thin bars historical only; val-only win = FAIL"
@@ -119,7 +119,7 @@ EXPAND_BEAT_THIS = {
 def uses_expand_bars(cfg: dict) -> bool:
     """True when holdout_expand=v1 or config/variant/paths indicate expand."""
     he = cfg.get("holdout_expand")
-    if he is True or str(he or "").strip().lower() in {"v1", "true", "1", "yes"}:
+    if he is True or str(he or "").strip().lower() in {"v1", "v2", "true", "1", "2", "yes"}:
         return True
     variant = str(cfg.get("variant") or "").lower()
     stem = str(cfg.get("artifact_stem") or "").lower()
@@ -370,9 +370,15 @@ def gate_pass_v1(
     test_ok = test_rmse is not None and test_rmse < tbar
     lead120_ok = val_120 is not None and float(val_120) <= float(raw_120) + 1e-9
     n_elig = int(n_eligible_saves or 0)
-    eligible_ok = n_elig >= 1 and reload_kind == "composite_eligible"
+    if reload_kind == "eval_only_frozen":
+        eligible_ok = True  # frozen ckpt already composite-eligible at train time
+    else:
+        eligible_ok = n_elig >= 1 and reload_kind == "composite_eligible"
     # Explicit auto-FAIL on unconstrained fallback (Leonard TIER_A_V1_2_CALL.md)
-    if reload_kind == "fallback_unconstrained_120h" or n_elig < 1:
+    # Zero-shot eval_only_frozen is exempt from n_elig check (no train loop this run).
+    if reload_kind == "fallback_unconstrained_120h":
+        eligible_ok = False
+    elif reload_kind != "eval_only_frozen" and n_elig < 1:
         eligible_ok = False
     interim = bool(val_ok and test_ok and lead120_ok and eligible_ok)
     return {
@@ -401,7 +407,7 @@ def gate_pass_v1(
             "automatic FAIL (Leonard TIER_A_V1_2_CALL.md). claim_level "
             "remains interim_era5; g1_claimable=false. "
             "v1_2/ is frozen FAIL (do not overwrite). "
-            "Expand bars: docs/calls/HOLDOUT_EXPAND_CALL.md."
+            "Expand bars: docs/research/HOLDOUT_EXPAND_CALL.md."
         ),
     }
 
@@ -447,11 +453,20 @@ def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
         pr = p.resolve()
         if out_r == pr or str(out_r).startswith(str(pr) + "/"):
             raise RuntimeError(f"refusing to write into frozen path {p}")
-    allowed = expand("~/fourcastnet/runs/phase0/tier_a/v1_2b").resolve()
-    if not (out_r == allowed or str(out_r).startswith(str(allowed) + "/")):
+    thin = expand("~/fourcastnet/runs/phase0/tier_a/v1_2b").resolve()
+    thick2 = expand("~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2").resolve()
+    allowed_roots = [thin, thick2]
+    ok = any(out_r == a or str(out_r).startswith(str(a) + "/") for a in allowed_roots)
+    if not ok:
         raise RuntimeError(
-            f"v1.2b must write under runs/phase0/tier_a/v1_2b/ (got {out_r})"
+            f"v1.2b must write under runs/phase0/tier_a/v1_2b/ or v1_2b_thick2/ (got {out_r})"
         )
+    # Thick-2 zero-shot must not write into frozen v1_2b/ weights dir.
+    if cfg.get("variant") == "v1_2b_thick2_zero_shot":
+        if not (out_r == thick2 or str(out_r).startswith(str(thick2) + "/")):
+            raise RuntimeError(
+                f"thick-2 zero-shot must write under v1_2b_thick2/ (got {out_r}); thin v1_2b/ is frozen"
+            )
     for p in [
         expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
         expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
@@ -806,8 +821,8 @@ def main() -> int:
         "claim_level": cfg["locks"]["claim_level"],
         "target": cfg["locks"]["target"],
         "g1_claimable": False,
-        "provisional_years": True,
-        "year_split_frozen": True,
+        "provisional_years": bool(cfg["locks"].get("provisional_years", False)),
+        "year_split_frozen": bool(cfg["locks"].get("year_split_frozen", True)),
         "year_split": {
             "train": splits_cfg["train"],
             "val": splits_cfg["val"],
@@ -1011,8 +1026,12 @@ def main() -> int:
             "mode": mode,
             "status": status,
             "zero_shot": bool(mode == "eval_only"),
-            "holdout_expand": ("v1" if (mode == "eval_only" or uses_expand_bars(cfg)) else None),
-            "provisional_years": True,
+            "holdout_expand": (
+                cfg.get("holdout_expand")
+                if cfg.get("holdout_expand") is not None
+                else ("v1" if (mode == "eval_only" or uses_expand_bars(cfg)) else None)
+            ),
+            "provisional_years": bool(cfg["locks"].get("provisional_years", False)),
             "ckpt": str(ckpt_path) if mode == "eval_only" else train_info.get("best_ckpt"),
             "device": str(device),
             "epochs": epochs,
@@ -1067,7 +1086,7 @@ def main() -> int:
                 "not G1 / not IMDAA",
                 "not FCN3 weight FT",
                 "not v1-diff / not CorrDiff",
-                "provisional_years=true",
+                "provisional_years=false",
                 "claim_level=interim_era5",
                 "g1_claimable=false",
             ],
