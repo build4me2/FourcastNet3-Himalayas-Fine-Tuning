@@ -32,7 +32,9 @@ Exact headlines (FINAL protocol 320/64/64 · gate leads 24/72/120): val/test t2m
 | [`docs/04_RESULTS.md`](docs/04_RESULTS.md) | Measured FINAL results, bars, failures, claims / non-claims |
 | [`docs/05_IMPLEMENTATION_HISTORY.md`](docs/05_IMPLEMENTATION_HISTORY.md) | Chronology with **plan vs outcome**; failures preserved |
 
-These six files are the **only** markdown documents kept in this repository.
+These six files are the **only** living documents in this repository. `docs/research/` holds the
+frozen FINAL protocol inputs that the FINAL code loads at runtime: `final_eval_protocol_ics.json`,
+`FINAL_EVAL_PROTOCOL.md`, `FINAL_EVAL_BARS_CALL.md` and `FINAL_TRAIN_RECIPE.md`. Do not edit them.
 
 ---
 
@@ -43,7 +45,8 @@ code/           Phase 0, Tier-0/A, FINAL residual train & eval
 fcn3_himalayas/ Installable one-command runner (`fcn3-himalayas` CLI, pyproject.toml)
 examples/       Plot example for the runner
 configs/        YAML for box, ICs, Tier-0 / Tier-A / FINAL
-docs/           Six living docs only (01–05)
+docs/           Six living docs (01–05); docs/research/ = frozen FINAL protocol inputs
+scripts/        FINAL pipeline supervisor, baseline runner, pre-crop watcher
 runs/phase0/    Metrics JSON / small gate artifacts (no .pt in git)
 ```
 
