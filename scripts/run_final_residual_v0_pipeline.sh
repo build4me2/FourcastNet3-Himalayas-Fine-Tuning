@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # FINAL residual v0 pipeline: stage train -> crop/targets -> GPU train
 set -euo pipefail
-cd ~/fourcastnet
+cd ~/work/fcn3-himalayas/workspace
 LOGDIR=logs/final_eval
 mkdir -p "$LOGDIR" runs/phase0/final_eval/final_residual_v0
 SUPER_LOG=$LOGDIR/final_residual_v0_supervisor.log

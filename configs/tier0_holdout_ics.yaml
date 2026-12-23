@@ -7,7 +7,7 @@
 # Thick-2 v2: train 12 / val 16 / test 16 (add ic33–ic44). Seasons ≥4 in val/test; train ≥2/season.
 # Manisha: expand holdout first; no year hard-lock; no diffusion. 1980→latest ERA5 crop untouched.
 
-out_dir: ~/fourcastnet/data/tier0_ics
+out_dir: ~/work/fcn3-himalayas/workspace/data/tier0_ics
 source: arco
 init_hour_utc: 0
 provisional_years: false
@@ -31,7 +31,7 @@ ics:
     region_class: non_asia
     region_label: N_Atlantic
     split: train
-    reuse_from: ~/fourcastnet/data/g0_ics/ic_20180115T0000_global.npy
+    reuse_from: ~/work/fcn3-himalayas/workspace/data/g0_ics/ic_20180115T0000_global.npy
     rationale: "DJF N Atlantic midlat winter storm regime (global IC; not a regional crop)"
   - id: ic02
     time: "2019-07-12T00:00:00"
@@ -39,7 +39,7 @@ ics:
     region_class: non_asia
     region_label: N_Pacific
     split: train
-    reuse_from: ~/fourcastnet/data/g0_ics/ic_20190712T0000_global.npy
+    reuse_from: ~/work/fcn3-himalayas/workspace/data/g0_ics/ic_20190712T0000_global.npy
     rationale: "JJA N Pacific midlat summer regime"
   - id: ic03
     time: "2020-01-20T00:00:00"
@@ -47,7 +47,7 @@ ics:
     region_class: non_asia
     region_label: SH_midlat
     split: train
-    reuse_from: ~/fourcastnet/data/g0_ics/ic_20200120T0000_global.npy
+    reuse_from: ~/work/fcn3-himalayas/workspace/data/g0_ics/ic_20200120T0000_global.npy
     rationale: "DJF SH midlat (SH summer) extratropical regime"
   - id: ic04
     time: "2018-08-15T00:00:00"
@@ -55,7 +55,7 @@ ics:
     region_class: non_asia
     region_label: tropics_Atlantic_Africa
     split: train
-    reuse_from: ~/fourcastnet/data/g0_ics/ic_20180815T0000_global.npy
+    reuse_from: ~/work/fcn3-himalayas/workspace/data/g0_ics/ic_20180815T0000_global.npy
     rationale: "JJA W African / tropical Atlantic monsoon peak"
   - id: ic05
     time: "2021-01-10T00:00:00"
@@ -63,7 +63,7 @@ ics:
     region_class: asia_ex_nepal
     region_label: East_Asia
     split: train
-    reuse_from: ~/fourcastnet/data/g0_ics/ic_20210110T0000_global.npy
+    reuse_from: ~/work/fcn3-himalayas/workspace/data/g0_ics/ic_20210110T0000_global.npy
     rationale: "DJF East Asia cold-surge / extratropical; interest east of locked Nepal box"
   - id: ic06
     time: "2019-08-20T00:00:00"
@@ -71,7 +71,7 @@ ics:
     region_class: asia_ex_nepal
     region_label: West_Pacific_typhoon
     split: train
-    reuse_from: ~/fourcastnet/data/g0_ics/ic_20190820T0000_global.npy
+    reuse_from: ~/work/fcn3-himalayas/workspace/data/g0_ics/ic_20190820T0000_global.npy
     rationale: "JJA W Pacific / E China typhoon-season regime; Asia-ex-Nepal"
   - id: ic07
     time: "2020-06-15T00:00:00"
@@ -79,7 +79,7 @@ ics:
     region_class: monsoon_adjacent
     region_label: Bay_of_Bengal_monsoon
     split: train
-    reuse_from: ~/fourcastnet/data/g0_ics/ic_20200615T0000_global.npy
+    reuse_from: ~/work/fcn3-himalayas/workspace/data/g0_ics/ic_20200615T0000_global.npy
     rationale: "JJA Indian / BoB monsoon onset-adjacent; global IC — NOT Nepal 21x37 crop"
   - id: ic08
     time: "2021-12-05T00:00:00"
@@ -87,7 +87,7 @@ ics:
     region_class: monsoon_adjacent
     region_label: NE_India_Myanmar_fringe
     split: train
-    reuse_from: ~/fourcastnet/data/g0_ics/ic_20211205T0000_global.npy
+    reuse_from: ~/work/fcn3-himalayas/workspace/data/g0_ics/ic_20211205T0000_global.npy
     rationale: "DJF monsoon-adjacent winter outside Nepal box"
 
   # ---- VAL 2022 ----

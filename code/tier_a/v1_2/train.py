@@ -6,10 +6,10 @@ FCN3 frozen. Writes ONLY under runs/phase0/tier_a/v1_2/.
 Does NOT overwrite v0/, v0_1/, v1/, v1_1/, v1_1_expand/, g0_verifying, tier0_holdout.
 Does NOT touch ERA5 PID 611595 / FCN3 weights.
 
-Usage (from ~/fourcastnet):
-  ~/fcn3-venv/bin/python code/tier_a/v1_2/train.py --config configs/tier_a_v1_2.yaml --dry-run
-  ~/fcn3-venv/bin/python code/tier_a/v1_2/train.py --config configs/tier_a_v1_2.yaml --train --epochs 400
-  ~/fcn3-venv/bin/python code/tier_a/v1_2/train.py --config configs/tier_a_v1_2.yaml --eval-only \
+Usage (from ~/work/fcn3-himalayas/workspace):
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_2/train.py --config configs/tier_a_v1_2.yaml --dry-run
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_2/train.py --config configs/tier_a_v1_2.yaml --train --epochs 400
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_2/train.py --config configs/tier_a_v1_2.yaml --eval-only \
       --pairs-dir runs/phase0/tier0_holdout_expand/pairs \
       --out-dir runs/phase0/tier_a/v1_2 \
       --ckpt runs/phase0/tier_a/v1_2/best_residual.pt
@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]  # ~/fourcastnet  (code/tier_a/v1_2/)
+ROOT = HERE.parents[2]  # ~/work/fcn3-himalayas/workspace  (code/tier_a/v1_2/)
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
@@ -397,11 +397,11 @@ def file_md5(path: Path) -> str | None:
 
 def freeze_snapshot() -> dict:
     paths = {
-        "tier_a_v0_results": expand("~/fourcastnet/runs/phase0/tier_a/v0/tier_a_v0_results.json"),
-        "tier_a_v0_1_results": expand("~/fourcastnet/runs/phase0/tier_a/v0_1/tier_a_v0_1_results.json"),
-        "tier_a_v1_results": expand("~/fourcastnet/runs/phase0/tier_a/v1/tier_a_v1_results.json"),
-        "g0_verifying": expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        "tier0_holdout": expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        "tier_a_v0_results": expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0/tier_a_v0_results.json"),
+        "tier_a_v0_1_results": expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1/tier_a_v0_1_results.json"),
+        "tier_a_v1_results": expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1/tier_a_v1_results.json"),
+        "g0_verifying": expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        "tier0_holdout": expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
     }
     return {k: {"path": str(p), "md5": file_md5(p), "mtime": (p.stat().st_mtime if p.exists() else None)} for k, p in paths.items()}
 
@@ -409,30 +409,30 @@ def freeze_snapshot() -> dict:
 def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
     out_r = out_dir.resolve()
     forbidden = [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout_expand"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0_1"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_1"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_1_expand"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout_expand"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1_expand"),
     ]
     for p in forbidden:
         pr = p.resolve()
         if out_r == pr or str(out_r).startswith(str(pr) + "/"):
             raise RuntimeError(f"refusing to write into frozen path {p}")
-    allowed = expand("~/fourcastnet/runs/phase0/tier_a/v1_2").resolve()
+    allowed = expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2").resolve()
     if not (out_r == allowed or str(out_r).startswith(str(allowed) + "/")):
         raise RuntimeError(
             f"v1.2 must write under runs/phase0/tier_a/v1_2/ (got {out_r})"
         )
     for p in [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1/tier_a_v1_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_1/best_residual.pt"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1/tier_a_v1_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1/best_residual.pt"),
     ]:
         if not p.exists():
             raise RuntimeError(f"forbidden artifact missing (do not recreate casually): {p}")
@@ -911,7 +911,7 @@ def main() -> int:
     if mode == "eval_only":
         ckpt_path = expand(
             args.ckpt
-            or "~/fourcastnet/runs/phase0/tier_a/v1_2/best_residual.pt"
+            or "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2/best_residual.pt"
         )
         if not ckpt_path.is_file():
             print(f"ERROR: frozen ckpt missing: {ckpt_path}", file=sys.stderr)
@@ -963,7 +963,7 @@ def main() -> int:
     expand_holdp = expand(
         cfg.get("data", {}).get(
             "holdout_metrics",
-            "~/fourcastnet/runs/phase0/tier0_holdout_expand/tier0_holdout_expand_metrics.json",
+            "~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout_expand/tier0_holdout_expand_metrics.json",
         )
     )
     if expand_holdp.is_file():
@@ -1022,9 +1022,9 @@ def main() -> int:
                 "raw_val_reference": raw_120,
                 "rule": "val +120h t2m RMSE <= raw (hard); v0/v0.1 grandfathered",
             },
-            "compare_v0": maybe_load_compare("v0", expand("~/fourcastnet/runs/phase0/tier_a/v0/tier_a_v0_results.json")),
-            "compare_v0_1": maybe_load_compare("v0_1", expand("~/fourcastnet/runs/phase0/tier_a/v0_1/tier_a_v0_1_results.json")),
-            "compare_v1": maybe_load_compare("v1", expand("~/fourcastnet/runs/phase0/tier_a/v1/tier_a_v1_results.json")),
+            "compare_v0": maybe_load_compare("v0", expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0/tier_a_v0_results.json")),
+            "compare_v0_1": maybe_load_compare("v0_1", expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1/tier_a_v0_1_results.json")),
+            "compare_v1": maybe_load_compare("v1", expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1/tier_a_v1_results.json")),
             "gates": gates,
             "thin_beat_this_bars": thin_beat_this_echo(),
             "expand_tier0_bars": expand_tier0,

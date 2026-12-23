@@ -69,7 +69,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "--config",
-        default=str(Path("~/fourcastnet/configs/tier0_holdout_ics.yaml").expanduser()),
+        default=str(Path("~/work/fcn3-himalayas/workspace/configs/tier0_holdout_ics.yaml").expanduser()),
     )
     ap.add_argument("--splits", default="train,val,test", help="Comma splits to stage")
     ap.add_argument("--ids", default=None, help="Comma-separated IC ids to stage (incremental)")
@@ -81,11 +81,11 @@ def main() -> int:
     if yaml is None:
         raise SystemExit("PyYAML required")
     cfg = yaml.safe_load(Path(args.config).expanduser().read_text())
-    out_dir = expand(cfg.get("out_dir", "~/fourcastnet/data/tier0_ics"))
+    out_dir = expand(cfg.get("out_dir", "~/work/fcn3-himalayas/workspace/data/tier0_ics"))
     out_dir.mkdir(parents=True, exist_ok=True)
     want_splits = {s.strip() for s in args.splits.split(",") if s.strip()}
     channels = fcn3_channels()
-    g0_man = Path("~/fourcastnet/data/g0_ics/g0_ic_manifest.json").expanduser()
+    g0_man = Path("~/work/fcn3-himalayas/workspace/data/g0_ics/g0_ic_manifest.json").expanduser()
     if g0_man.is_file():
         channels = json.loads(g0_man.read_text()).get("channels") or channels
 

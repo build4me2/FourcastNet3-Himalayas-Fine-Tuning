@@ -299,7 +299,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="ERA5 FCN3 regional crop downloader")
     ap.add_argument(
         "--config",
-        default=os.path.expanduser("~/fourcastnet/configs/era5_nepal_crop.yaml"),
+        default=os.path.expanduser("~/work/fcn3-himalayas/workspace/configs/era5_nepal_crop.yaml"),
     )
     ap.add_argument("--smoke", action="store_true", help="Download smoke month only")
     ap.add_argument("--year", type=int, default=None)

@@ -8,13 +8,13 @@ locks:
 
 model:
   name: fourcastnet3
-  checkpoint: ~/fourcastnet/models/fourcastnet3/training_checkpoints/best_ckpt_mp0.tar
-  package_root: ~/fourcastnet/models/fourcastnet3
+  checkpoint: ~/work/fcn3-himalayas/workspace/models/fourcastnet3/training_checkpoints/best_ckpt_mp0.tar
+  package_root: ~/work/fcn3-himalayas/workspace/models/fourcastnet3
   precision: bf16
   frozen: true
 
 ics:
-  manifest: ~/fourcastnet/data/g0_ics/g0_ic_manifest.json
+  manifest: ~/work/fcn3-himalayas/workspace/data/g0_ics/g0_ic_manifest.json
   min_staged_for_full: 8
   # Region labels in manifest are selection rationale ONLY — every IC is full globe.
   forbid_nepal_crop_ic: true
@@ -33,8 +33,8 @@ g0_base:
   # Metrics: CRPS/SSR/PSD are STUBS until verification ERA5 at leads is wired
   metrics: [finite_fields, crps_stub, ssr_stub, psd_stub]
   preview_variables: [t2m, u10m, v10m, tcwv, z500, t850]
-  output_dir: ~/fourcastnet/runs/phase0/g0
-  results_json: ~/fourcastnet/runs/phase0/g0/g0_base_results.json
+  output_dir: ~/work/fcn3-himalayas/workspace/runs/phase0/g0
+  results_json: ~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_base_results.json
   # Wall-time basis from measured inference_smoke (disco CUDA True, 2026-09-11):
   #   ~5 s/step; member ~84 s for 16 steps; peak CUDA alloc ~53 GB
   wall_estimate_s_per_step: 5.0

@@ -220,21 +220,21 @@ def write_split_csv(path: Path, rows: list[dict], split: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--config", type=Path, default=Path.home() / "fourcastnet" / "configs" / "tier0_bias.yaml")
+    ap.add_argument("--config", type=Path, default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "configs" / "tier0_bias.yaml")
     ap.add_argument(
         "--manifest",
         type=Path,
-        default=Path.home() / "fourcastnet" / "data" / "tier0_ics" / "tier0_ic_manifest.json",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "data" / "tier0_ics" / "tier0_ic_manifest.json",
     )
     ap.add_argument(
         "--pairs-dir",
         type=Path,
-        default=Path.home() / "fourcastnet" / "runs" / "phase0" / "tier0_holdout" / "pairs",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "runs" / "phase0" / "tier0_holdout" / "pairs",
     )
     ap.add_argument(
         "--output-dir",
         type=Path,
-        default=Path.home() / "fourcastnet" / "runs" / "phase0" / "tier0_holdout",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "runs" / "phase0" / "tier0_holdout",
     )
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()

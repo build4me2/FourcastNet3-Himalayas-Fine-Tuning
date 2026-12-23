@@ -134,21 +134,21 @@ def summarize(leads_acc: dict, want_leads=(24, 72, 120)) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="~/fourcastnet/configs/tier_a_v1_3_joint.yaml")
+    ap.add_argument("--config", default="~/work/fcn3-himalayas/workspace/configs/tier_a_v1_3_joint.yaml")
     ap.add_argument(
         "--living-ckpt",
-        default="~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2_train/best_residual.pt",
+        default="~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b_thick2_train/best_residual.pt",
     )
     ap.add_argument(
         "--out",
-        default="~/fourcastnet/runs/phase0/tier_a/v1_3_joint/living_wind_baseline.json",
+        default="~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_3_joint/living_wind_baseline.json",
     )
     ap.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     args = ap.parse_args()
 
     cfg_path = expand(args.config)
     if not cfg_path.is_file():
-        cfg_path = expand("~/fourcastnet/configs/tier_a_v1_2b_thick2_train.yaml")
+        cfg_path = expand("~/work/fcn3-himalayas/workspace/configs/tier_a_v1_2b_thick2_train.yaml")
     ckpt_path = expand(args.living_ckpt)
     out_path = expand(args.out)
     md5_before = md5(ckpt_path)

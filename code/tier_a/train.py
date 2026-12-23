@@ -6,9 +6,9 @@ equal-weight multi-lead loss). Echoes frozen beat-this bars in every result JSON
 Does NOT overwrite g0_verifying_results.json, tier0_holdout, or frozen tier_a/v0.
 Does NOT touch ERA5 PID 611595 / FCN3 weights.
 
-Usage (from ~/fourcastnet):
-  ~/fcn3-venv/bin/python code/tier_a/train.py --config configs/tier_a_v0.yaml --dry-run
-  ~/fcn3-venv/bin/python code/tier_a/train.py --config configs/tier_a_v0_1.yaml --train --epochs 300
+Usage (from ~/work/fcn3-himalayas/workspace):
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/train.py --config configs/tier_a_v0.yaml --dry-run
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/train.py --config configs/tier_a_v0_1.yaml --train --epochs 300
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]  # ~/fourcastnet
+ROOT = HERE.parents[1]  # ~/work/fcn3-himalayas/workspace
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
@@ -257,12 +257,12 @@ def gate_pass(val_rmse: float | None, test_rmse: float | None, bars: dict) -> di
 
 def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
     forbidden = [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
     ]
     # freeze v0 when writing elsewhere (v0.1 must not overwrite v0)
     freeze_v0 = bool(cfg.get("locks", {}).get("freeze_tier_a_v0", False))
-    v0_dir = expand("~/fourcastnet/runs/phase0/tier_a/v0")
+    v0_dir = expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0")
     if freeze_v0 and out_dir.resolve() == v0_dir.resolve():
         raise RuntimeError("refusing to write into frozen runs/phase0/tier_a/v0/")
     for p in forbidden:
@@ -386,7 +386,7 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 
 def maybe_load_v0_compare() -> dict | None:
-    p = expand("~/fourcastnet/runs/phase0/tier_a/v0/tier_a_v0_results.json")
+    p = expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0/tier_a_v0_results.json")
     if not p.is_file():
         return None
     try:

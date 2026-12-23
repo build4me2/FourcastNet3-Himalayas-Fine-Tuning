@@ -71,11 +71,11 @@ region:
   lat_lon_box: {lon_west: 80.0, lon_east: 89.0, lat_south: 26.0, lat_north: 31.0}
 
 data:
-  pairs_dir: ~/fourcastnet/runs/phase0/tier0_holdout_expand/pairs
-  ic_manifest: ~/fourcastnet/data/tier0_ics/tier0_ic_manifest.json
-  elevation_mask: ~/fourcastnet/data/masks/w_R_elevation.nc
-  holdout_metrics: ~/fourcastnet/runs/phase0/tier0_holdout_expand/tier0_holdout_expand_metrics.json
-  g0_verifying: ~/fourcastnet/runs/phase0/g0/g0_verifying_results.json
+  pairs_dir: ~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout_expand/pairs
+  ic_manifest: ~/work/fcn3-himalayas/workspace/data/tier0_ics/tier0_ic_manifest.json
+  elevation_mask: ~/work/fcn3-himalayas/workspace/data/masks/w_R_elevation.nc
+  holdout_metrics: ~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout_expand/tier0_holdout_expand_metrics.json
+  g0_verifying: ~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json
 
 variables_in: [t2m, u10m, v10m]
 variables_out: [t2m, u10m, v10m]
@@ -122,7 +122,7 @@ train:
   device_smoke: cpu
   device_full: cpu          # leave GPU / ERA5 PID 611595 alone
 
-output_dir: ~/fourcastnet/runs/phase0/tier_a/v1_1_expand
+output_dir: ~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1_expand
 
 notes:
   parent_call: docs/research/TIER_A_V1_CALL.md

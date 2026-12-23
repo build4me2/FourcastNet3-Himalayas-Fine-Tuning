@@ -16,7 +16,7 @@ Constraints:
   - Missing ICs → exit cleanly explaining PROTOCOL required
 
 Usage:
-  cd ~/fourcastnet
+  cd ~/work/fcn3-himalayas/workspace
   python code/final_eval/score_final_baselines.py --help
   python code/final_eval/score_final_baselines.py --dry-run
   python code/final_eval/score_final_baselines.py --write-schema
@@ -203,7 +203,7 @@ def build_schema_placeholder(cfg: dict) -> dict:
     region = cfg.get("region") or {}
     baselines_cfg = cfg.get("baselines") or {}
     living = baselines_cfg.get("living_v1_3_joint") or {}
-    living_ckpt = expand(living.get("ckpt") or "~/fourcastnet/runs/phase0/tier_a/v1_3_joint/best_residual.pt")
+    living_ckpt = expand(living.get("ckpt") or "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_3_joint/best_residual.pt")
 
     split_template = {
         b: empty_metric_block(gate) for b in BASELINES
@@ -273,7 +273,7 @@ def build_schema_placeholder(cfg: dict) -> dict:
                 "adapter_maps": str(
                     (baselines_cfg.get("tier0") or {}).get(
                         "adapter_maps",
-                        "~/fourcastnet/runs/phase0/tier0/tier0_bias_maps.nc",
+                        "~/work/fcn3-himalayas/workspace/runs/phase0/tier0/tier0_bias_maps.nc",
                     )
                 ),
                 "residual": False,
@@ -401,7 +401,7 @@ def load_and_verify_protocol_ics(cfg: dict) -> dict:
     path = expand(
         ics_cfg.get("protocol_json")
         or (cfg.get("paths") or {}).get(
-            "protocol_ics", "~/fourcastnet/docs/research/final_eval_protocol_ics.json"
+            "protocol_ics", "~/work/fcn3-himalayas/workspace/docs/research/final_eval_protocol_ics.json"
         )
     )
     if not path.is_file():
@@ -444,7 +444,7 @@ def protocol_ready(cfg: dict) -> tuple[bool, str]:
     reasons = []
     protocol = expand(
         (cfg.get("paths") or {}).get(
-            "protocol_doc", "~/fourcastnet/docs/research/FINAL_EVAL_PROTOCOL.md"
+            "protocol_doc", "~/work/fcn3-himalayas/workspace/docs/research/FINAL_EVAL_PROTOCOL.md"
         )
     )
     if not protocol.is_file():
@@ -666,13 +666,13 @@ def report_block_from_acc(leads_acc: dict, report_leads: list[int]) -> dict:
 def dry_run(cfg: dict, cfg_path: Path) -> int:
     ready, reason = protocol_ready(cfg)
     living = (cfg.get("baselines") or {}).get("living_v1_3_joint") or {}
-    ckpt = expand(living.get("ckpt") or "~/fourcastnet/runs/phase0/tier_a/v1_3_joint/best_residual.pt")
+    ckpt = expand(living.get("ckpt") or "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_3_joint/best_residual.pt")
     out = expand(
         (cfg.get("paths") or {}).get(
-            "out_json", "~/fourcastnet/runs/phase0/final_eval/final_baselines.json"
+            "out_json", "~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/final_baselines.json"
         )
     )
-    pairs = expand((cfg.get("paths") or {}).get("pairs_dir", "~/fourcastnet/runs/phase0/final_eval/pairs"))
+    pairs = expand((cfg.get("paths") or {}).get("pairs_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/pairs"))
     print("=== score_final_baselines dry-run (eval only, no train) ===")
     print(f"config:     {cfg_path}")
     print(f"out:        {out}")
@@ -749,15 +749,15 @@ def score_real(cfg: dict, out_path: Path, device_name: str = "cpu", max_ics: int
     import torch
 
     # Reuse Tier-A dataset helpers
-    joint_dir = expand("~/fourcastnet/code/tier_a/v1_3_joint")
+    joint_dir = expand("~/work/fcn3-himalayas/workspace/code/tier_a/v1_3_joint")
     if str(joint_dir) not in sys.path:
         sys.path.insert(0, str(joint_dir))
     from dataset import load_elevation, load_pair_samples  # noqa: E402
     from model import build_model  # noqa: E402
 
     paths = cfg.get("paths") or {}
-    pairs_dir = expand(paths.get("pairs_dir", "~/fourcastnet/runs/phase0/final_eval/pairs"))
-    elev_path = expand(paths.get("elevation_mask", "~/fourcastnet/data/masks/w_R_elevation.nc"))
+    pairs_dir = expand(paths.get("pairs_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/pairs"))
+    elev_path = expand(paths.get("elevation_mask", "~/work/fcn3-himalayas/workspace/data/masks/w_R_elevation.nc"))
     if not (pairs_dir / "forecast").is_dir() or not (pairs_dir / "targets").is_dir():
         print(
             f"ERROR: pairs not staged under {pairs_dir} "
@@ -777,7 +777,7 @@ def score_real(cfg: dict, out_path: Path, device_name: str = "cpu", max_ics: int
     ics = cfg["ics"]
     score_splits = list((ics.get("score_splits") or ["val", "test"]))
     living_cfg = (cfg.get("baselines") or {}).get("living_v1_3_joint") or {}
-    ckpt_path = expand(living_cfg.get("ckpt") or "~/fourcastnet/runs/phase0/tier_a/v1_3_joint/best_residual.pt")
+    ckpt_path = expand(living_cfg.get("ckpt") or "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_3_joint/best_residual.pt")
     md5_before = md5_file(ckpt_path)
     if not ckpt_path.is_file():
         print(f"ERROR: living ckpt missing: {ckpt_path}", file=sys.stderr)
@@ -785,7 +785,7 @@ def score_real(cfg: dict, out_path: Path, device_name: str = "cpu", max_ics: int
 
     tier0_cfg = (cfg.get("baselines") or {}).get("tier0") or {}
     bias_path = expand(
-        tier0_cfg.get("adapter_maps") or "~/fourcastnet/runs/phase0/tier0/tier0_bias_maps.nc"
+        tier0_cfg.get("adapter_maps") or "~/work/fcn3-himalayas/workspace/runs/phase0/tier0/tier0_bias_maps.nc"
     )
     if not bias_path.is_file():
         print(f"ERROR: Tier-0 bias maps missing: {bias_path}", file=sys.stderr)
@@ -796,7 +796,7 @@ def score_real(cfg: dict, out_path: Path, device_name: str = "cpu", max_ics: int
         device_name if (device_name != "cuda" or torch.cuda.is_available()) else "cpu"
     )
     # Build residual model from joint yaml
-    joint_yaml = expand(paths.get("joint_config", "~/fourcastnet/configs/tier_a_v1_3_joint.yaml"))
+    joint_yaml = expand(paths.get("joint_config", "~/work/fcn3-himalayas/workspace/configs/tier_a_v1_3_joint.yaml"))
     joint_cfg = load_cfg(joint_yaml)
     model = build_model(joint_cfg).to(device)
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
@@ -948,7 +948,7 @@ def main() -> int:
     )
     ap.add_argument(
         "--config",
-        default="~/fourcastnet/configs/final_eval_baselines.yaml",
+        default="~/work/fcn3-himalayas/workspace/configs/final_eval_baselines.yaml",
     )
     ap.add_argument("--out", default=None)
     ap.add_argument("--dry-run", action="store_true")
@@ -976,7 +976,7 @@ def main() -> int:
     out_path = expand(
         args.out
         or (cfg.get("paths") or {}).get(
-            "out_json", "~/fourcastnet/runs/phase0/final_eval/final_baselines.json"
+            "out_json", "~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/final_baselines.json"
         )
     )
 

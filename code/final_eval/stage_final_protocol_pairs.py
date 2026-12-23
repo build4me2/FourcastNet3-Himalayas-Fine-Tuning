@@ -12,14 +12,14 @@ Steps:
      (ARCO crop fallback only if CDS month missing)
 
 Usage:
-  cd ~/fourcastnet
-  ~/fcn3-venv/bin/python code/final_eval/stage_final_protocol_pairs.py --help
-  ~/fcn3-venv/bin/python code/final_eval/stage_final_protocol_pairs.py --dry-run
-  ~/fcn3-venv/bin/python code/final_eval/stage_final_protocol_pairs.py --stage-ics --splits val,test
-  ~/fcn3-venv/bin/python code/final_eval/stage_final_protocol_pairs.py --crop --allow-gpu --splits val,test
-  ~/fcn3-venv/bin/python code/final_eval/stage_final_protocol_pairs.py --targets --splits val,test
+  cd ~/work/fcn3-himalayas/workspace
+  ~/work/fcn3-himalayas/venv/bin/python code/final_eval/stage_final_protocol_pairs.py --help
+  ~/work/fcn3-himalayas/venv/bin/python code/final_eval/stage_final_protocol_pairs.py --dry-run
+  ~/work/fcn3-himalayas/venv/bin/python code/final_eval/stage_final_protocol_pairs.py --stage-ics --splits val,test
+  ~/work/fcn3-himalayas/venv/bin/python code/final_eval/stage_final_protocol_pairs.py --crop --allow-gpu --splits val,test
+  ~/work/fcn3-himalayas/venv/bin/python code/final_eval/stage_final_protocol_pairs.py --targets --splits val,test
   # Smoke:
-  ~/fcn3-venv/bin/python code/final_eval/stage_final_protocol_pairs.py --stage-ics --crop --targets \\
+  ~/work/fcn3-himalayas/venv/bin/python code/final_eval/stage_final_protocol_pairs.py --stage-ics --crop --targets \\
       --allow-gpu --ids ic_20200106_00,ic_20220110_00
 """
 from __future__ import annotations
@@ -88,7 +88,7 @@ def load_protocol_ics(cfg: dict) -> dict:
     path = expand(
         ics_cfg.get("protocol_json")
         or (cfg.get("paths") or {}).get(
-            "protocol_ics", "~/fourcastnet/docs/research/final_eval_protocol_ics.json"
+            "protocol_ics", "~/work/fcn3-himalayas/workspace/docs/research/final_eval_protocol_ics.json"
         )
     )
     if not path.is_file():
@@ -140,7 +140,7 @@ def load_protocol_ics(cfg: dict) -> dict:
 def manifest_path(cfg: dict) -> Path:
     return expand(
         (cfg.get("paths") or {}).get(
-            "ic_manifest", "~/fourcastnet/data/final_eval_ics/final_eval_ic_manifest.json"
+            "ic_manifest", "~/work/fcn3-himalayas/workspace/data/final_eval_ics/final_eval_ic_manifest.json"
         )
     )
 
@@ -192,7 +192,7 @@ def stage_ics(
     from stage_g0_ics import fetch_arco, fcn3_channels, sha256_file, validate_array
 
     out_dir = expand(
-        (cfg.get("paths") or {}).get("ic_dir", "~/fourcastnet/data/final_eval_ics")
+        (cfg.get("paths") or {}).get("ic_dir", "~/work/fcn3-himalayas/workspace/data/final_eval_ics")
     )
     out_dir.mkdir(parents=True, exist_ok=True)
     channels = fcn3_channels()
@@ -229,9 +229,9 @@ def stage_ics(
         # Hardlink from prior g0/tier0 staging if same time tag exists
         reuse_src = None
         for cand_dir in (
-            expand("~/fourcastnet/data/final_eval_ics"),
-            expand("~/fourcastnet/data/tier0_ics"),
-            expand("~/fourcastnet/data/g0_ics"),
+            expand("~/work/fcn3-himalayas/workspace/data/final_eval_ics"),
+            expand("~/work/fcn3-himalayas/workspace/data/tier0_ics"),
+            expand("~/work/fcn3-himalayas/workspace/data/g0_ics"),
         ):
             cand = cand_dir / out_name
             if cand.is_file() and cand.resolve() != out_path.resolve():
@@ -363,7 +363,7 @@ def run_crop(
 ) -> int:
     # Serialize crop invocations (overlap pre-crop watcher vs final driver).
     import fcntl
-    lock_path = expand("~/fourcastnet/runs/phase0/final_eval/.crop.lock")
+    lock_path = expand("~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/.crop.lock")
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     _crop_lock = open(lock_path, "w")
     print(f"waiting crop lock {lock_path}", flush=True)
@@ -384,7 +384,7 @@ def run_crop(
         raise SystemExit("ERROR: no staged ICs for crop — run --stage-ics first")
 
     paths = cfg.get("paths") or {}
-    gcfg = load_config(expand(paths.get("g0_config", "~/fourcastnet/configs/g0_base.yaml")))
+    gcfg = load_config(expand(paths.get("g0_config", "~/work/fcn3-himalayas/workspace/configs/g0_base.yaml")))
     box = {
         "lat_south": float((cfg.get("region") or {}).get("lat_south", 26.0)),
         "lat_north": float((cfg.get("region") or {}).get("lat_north", 31.0)),
@@ -404,7 +404,7 @@ def run_crop(
     n_members = int(members if members is not None else roll.get("ensemble_members", 1))
     seed0 = int(roll.get("seed0", 333))
     n_steps = max(leads) // 6
-    out_dir = expand(paths.get("pairs_dir", "~/fourcastnet/runs/phase0/final_eval/pairs"))
+    out_dir = expand(paths.get("pairs_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/pairs"))
 
     report: dict[str, Any] = {
         "schema": "final_eval_crop_rollout/v1",
@@ -568,8 +568,8 @@ def build_targets(
     variables = list(roll.get("variables") or ["t2m", "u10m", "v10m", "tcwv"])
     # targets only need t2m/u10m/v10m for scoring; keep tcwv for format parity
     box = cfg.get("region") or {}
-    raw_dir = expand(paths.get("era5_raw_dir", "~/fourcastnet/data/era5/raw"))
-    out_dir = expand(paths.get("pairs_dir", "~/fourcastnet/runs/phase0/final_eval/pairs"))
+    raw_dir = expand(paths.get("era5_raw_dir", "~/work/fcn3-himalayas/workspace/data/era5/raw"))
+    out_dir = expand(paths.get("pairs_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/pairs"))
     tgt_dir = out_dir / "targets"
     tgt_dir.mkdir(parents=True, exist_ok=True)
 
@@ -678,7 +678,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument(
         "--config",
-        default="~/fourcastnet/configs/final_eval_baselines.yaml",
+        default="~/work/fcn3-himalayas/workspace/configs/final_eval_baselines.yaml",
     )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--stage-ics", action="store_true")

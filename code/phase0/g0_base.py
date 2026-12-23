@@ -30,10 +30,10 @@ Reuse
 
 Usage
 -----
-  cd ~/fourcastnet
-  PYTHONUNBUFFERED=1 ~/fcn3-venv/bin/python code/phase0/g0_base.py --dry-run
+  cd ~/work/fcn3-himalayas/workspace
+  PYTHONUNBUFFERED=1 ~/work/fcn3-himalayas/venv/bin/python code/phase0/g0_base.py --dry-run
   # ONLY after Manisha GPU greenlight:
-  # PYTHONUNBUFFERED=1 ~/fcn3-venv/bin/python code/phase0/g0_base.py --full --allow-gpu
+  # PYTHONUNBUFFERED=1 ~/work/fcn3-himalayas/venv/bin/python code/phase0/g0_base.py --full --allow-gpu
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ except ImportError:
     yaml = None
 
 EXPECTED_SHAPE = (72, 721, 1440)
-DEFAULT_CONFIG = Path.home() / "fourcastnet" / "configs" / "g0_base.yaml"
+DEFAULT_CONFIG = Path.home() / "work" / "fcn3-himalayas" / "workspace" / "configs" / "g0_base.yaml"
 
 
 def load_config(path: Path) -> dict:
@@ -655,7 +655,7 @@ def dry_run(cfg: dict, manifest: dict, report: dict) -> int:
     if len(staged) < 1:
         blockers.append("no staged ICs in manifest — run stage_g0_ics.py first")
 
-    out_dir = expand(g0.get("output_dir", "~/fourcastnet/runs/phase0/g0"))
+    out_dir = expand(g0.get("output_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/g0"))
     out_dir.mkdir(parents=True, exist_ok=True)
     plan_path = out_dir / "g0_base_dry_run.json"
 
@@ -778,9 +778,9 @@ def main() -> int:
 
     results_path: Path | None = None
     traceback_path = (
-        Path.home() / "fourcastnet" / "logs" / "g0_base_full.traceback.txt"
+        Path.home() / "work" / "fcn3-himalayas" / "workspace" / "logs" / "g0_base_full.traceback.txt"
         if args.full
-        else Path.home() / "fourcastnet" / "logs" / "g0_base_smoke.traceback.txt"
+        else Path.home() / "work" / "fcn3-himalayas" / "workspace" / "logs" / "g0_base_smoke.traceback.txt"
     )
 
     try:
@@ -793,7 +793,7 @@ def main() -> int:
             args.manifest
             if args.manifest
             else cfg.get("ics", {}).get(
-                "manifest", "~/fourcastnet/data/g0_ics/g0_ic_manifest.json"
+                "manifest", "~/work/fcn3-himalayas/workspace/data/g0_ics/g0_ic_manifest.json"
             )
         )
         report["manifest"] = str(man_path)
@@ -818,9 +818,9 @@ def main() -> int:
             return 3
 
         g0 = cfg.get("g0_base", {})
-        out_dir = expand(g0.get("output_dir", "~/fourcastnet/runs/phase0/g0"))
+        out_dir = expand(g0.get("output_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/g0"))
         out_dir.mkdir(parents=True, exist_ok=True)
-        logs_dir = Path.home() / "fourcastnet" / "logs"
+        logs_dir = Path.home() / "work" / "fcn3-himalayas" / "workspace" / "logs"
         logs_dir.mkdir(parents=True, exist_ok=True)
         staged = staged_ics(manifest)
         if not staged:
@@ -862,7 +862,7 @@ def main() -> int:
             results_path = expand(
                 g0.get(
                     "results_json",
-                    "~/fourcastnet/runs/phase0/g0/g0_base_results.json",
+                    "~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_base_results.json",
                 )
             )
             traceback_path = logs_dir / "g0_base_full.traceback.txt"

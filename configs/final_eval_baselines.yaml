@@ -46,7 +46,7 @@ year_split:
 # Authoritative IC lists live in protocol JSON (hash-verified on load)
 ics:
   status: LOCKED_FINAL_EVAL_PROTOCOL
-  protocol_json: ~/fourcastnet/docs/research/final_eval_protocol_ics.json
+  protocol_json: ~/work/fcn3-himalayas/workspace/docs/research/final_eval_protocol_ics.json
   # train_ids / val_ids / test_ids loaded from JSON at runtime
   train_ids: []   # filled by scorer from protocol_json
   val_ids: []
@@ -72,13 +72,13 @@ baselines:
     ckpt: null
   tier0:
     role: lightweight_adapter_reference
-    adapter_maps: ~/fourcastnet/runs/phase0/tier0/tier0_bias_maps.nc
+    adapter_maps: ~/work/fcn3-himalayas/workspace/runs/phase0/tier0/tier0_bias_maps.nc
     residual: false
     bias_mode: const_lead_specific   # {var}_l{HHH}_bias_const else {var}_bias_const
   living_v1_3_joint:
     role: continuity_promote_bar
     residual: true
-    ckpt: ~/fourcastnet/runs/phase0/tier_a/v1_3_joint/best_residual.pt
+    ckpt: ~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_3_joint/best_residual.pt
     # DO NOT overwrite; read-only for FINAL re-score
 
 legacy_bridge:
@@ -86,23 +86,23 @@ legacy_bridge:
   protocol: thick2_12_16_16
   holdout_expand: v2
   bars_set: thick2
-  config_ref: ~/fourcastnet/configs/tier_a_v1_3_joint.yaml
+  config_ref: ~/work/fcn3-himalayas/workspace/configs/tier_a_v1_3_joint.yaml
   note: "report + honesty only; not a second promote path"
 
 paths:
-  project: ~/fourcastnet
-  out_json: ~/fourcastnet/runs/phase0/final_eval/final_baselines.json
-  protocol_doc: ~/fourcastnet/docs/research/FINAL_EVAL_PROTOCOL.md
-  protocol_ics: ~/fourcastnet/docs/research/final_eval_protocol_ics.json
-  coverage_audit: ~/fourcastnet/data/era5/coverage_audit.json
-  living_results: ~/fourcastnet/runs/phase0/tier_a/v1_3_joint/tier_a_v1_3_joint_results_claim_16ic.json
-  ic_dir: ~/fourcastnet/data/final_eval_ics
-  ic_manifest: ~/fourcastnet/data/final_eval_ics/final_eval_ic_manifest.json
-  pairs_dir: ~/fourcastnet/runs/phase0/final_eval/pairs
-  elevation_mask: ~/fourcastnet/data/masks/w_R_elevation.nc
-  era5_raw_dir: ~/fourcastnet/data/era5/raw
-  g0_config: ~/fourcastnet/configs/g0_base.yaml
-  joint_config: ~/fourcastnet/configs/tier_a_v1_3_joint.yaml
+  project: ~/work/fcn3-himalayas/workspace
+  out_json: ~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/final_baselines.json
+  protocol_doc: ~/work/fcn3-himalayas/workspace/docs/research/FINAL_EVAL_PROTOCOL.md
+  protocol_ics: ~/work/fcn3-himalayas/workspace/docs/research/final_eval_protocol_ics.json
+  coverage_audit: ~/work/fcn3-himalayas/workspace/data/era5/coverage_audit.json
+  living_results: ~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_3_joint/tier_a_v1_3_joint_results_claim_16ic.json
+  ic_dir: ~/work/fcn3-himalayas/workspace/data/final_eval_ics
+  ic_manifest: ~/work/fcn3-himalayas/workspace/data/final_eval_ics/final_eval_ic_manifest.json
+  pairs_dir: ~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/pairs
+  elevation_mask: ~/work/fcn3-himalayas/workspace/data/masks/w_R_elevation.nc
+  era5_raw_dir: ~/work/fcn3-himalayas/workspace/data/era5/raw
+  g0_config: ~/work/fcn3-himalayas/workspace/configs/g0_base.yaml
+  joint_config: ~/work/fcn3-himalayas/workspace/configs/tier_a_v1_3_joint.yaml
 
 # Crop rollout knobs (eval; 1 member mean = deterministic seed0)
 rollout:

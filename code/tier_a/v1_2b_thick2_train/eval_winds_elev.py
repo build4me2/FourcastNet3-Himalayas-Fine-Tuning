@@ -132,15 +132,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--config",
-        default="~/fourcastnet/configs/tier_a_v1_2b_thick2_train.yaml",
+        default="~/work/fcn3-himalayas/workspace/configs/tier_a_v1_2b_thick2_train.yaml",
     )
     ap.add_argument(
         "--ckpt",
-        default="~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2_train/best_residual.pt",
+        default="~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b_thick2_train/best_residual.pt",
     )
     ap.add_argument(
         "--out-csv",
-        default="~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2_train/tables/living_residual_winds_elev_lead.csv",
+        default="~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b_thick2_train/tables/living_residual_winds_elev_lead.csv",
     )
     ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     args = ap.parse_args()

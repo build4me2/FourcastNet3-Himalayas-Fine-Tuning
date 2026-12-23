@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
-cd ~/fourcastnet
-PY=~/fcn3-venv/bin/python
+cd ~/work/fcn3-himalayas/workspace
+PY=~/work/fcn3-himalayas/venv/bin/python
 LOG=logs/final_eval/precrop_watcher.log
 STAGE_PID="${1:-30861}"
 echo "watcher start $(date -Is) stage_pid=$STAGE_PID" >> "$LOG"

@@ -136,7 +136,7 @@ def stage_one_ic(args: tuple) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="~/fourcastnet/configs/final_eval_baselines.yaml")
+    ap.add_argument("--config", default="~/work/fcn3-himalayas/workspace/configs/final_eval_baselines.yaml")
     ap.add_argument("--splits", default="val,test")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--force", action="store_true")
@@ -151,7 +151,7 @@ def main() -> int:
 
     cfg = load_cfg(expand(args.config))
     proto = load_protocol_ics(cfg)
-    out_dir = expand((cfg.get("paths") or {}).get("ic_dir", "~/fourcastnet/data/final_eval_ics"))
+    out_dir = expand((cfg.get("paths") or {}).get("ic_dir", "~/work/fcn3-himalayas/workspace/data/final_eval_ics"))
     out_dir.mkdir(parents=True, exist_ok=True)
     splits = [s.strip() for s in args.splits.split(",") if s.strip()]
     work = []

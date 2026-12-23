@@ -11,7 +11,7 @@ Writes:
 Does NOT touch the CDS download process. Read-only on raw/.
 
 Usage:
-  cd ~/fourcastnet
+  cd ~/work/fcn3-himalayas/workspace
   python code/data/era5_coverage_audit.py --help
   python code/data/era5_coverage_audit.py
   python code/data/era5_coverage_audit.py --start 1980 --end-tip
@@ -353,7 +353,7 @@ def main() -> int:
     )
     ap.add_argument(
         "--raw-dir",
-        default="~/fourcastnet/data/era5/raw",
+        default="~/work/fcn3-himalayas/workspace/data/era5/raw",
     )
     ap.add_argument("--start", type=int, default=1980, help="Start year (inclusive)")
     ap.add_argument(
@@ -375,15 +375,15 @@ def main() -> int:
     )
     ap.add_argument(
         "--json-out",
-        default="~/fourcastnet/data/era5/coverage_audit.json",
+        default="~/work/fcn3-himalayas/workspace/data/era5/coverage_audit.json",
     )
     ap.add_argument(
         "--md-out",
-        default="~/fourcastnet/docs/research/ERA5_COVERAGE_AUDIT.md",
+        default="~/work/fcn3-himalayas/workspace/docs/research/ERA5_COVERAGE_AUDIT.md",
     )
     ap.add_argument(
         "--also-md",
-        default="~/fourcastnet/docs/calls/ERA5_COVERAGE_AUDIT.md",
+        default="~/work/fcn3-himalayas/workspace/docs/calls/ERA5_COVERAGE_AUDIT.md",
         help="Optional mirror path (empty string to skip)",
     )
     args = ap.parse_args()

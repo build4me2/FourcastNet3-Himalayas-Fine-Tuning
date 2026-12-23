@@ -6,9 +6,9 @@ FCN3 frozen. Writes ONLY under runs/phase0/tier_a/v1/.
 Does NOT overwrite v0/, v0_1/, g0_verifying, tier0_holdout.
 Does NOT touch ERA5 PID 611595 / FCN3 weights.
 
-Usage (from ~/fourcastnet):
-  ~/fcn3-venv/bin/python code/tier_a/v1/train.py --config configs/tier_a_v1.yaml --dry-run
-  ~/fcn3-venv/bin/python code/tier_a/v1/train.py --config configs/tier_a_v1.yaml --train --epochs 400
+Usage (from ~/work/fcn3-himalayas/workspace):
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1/train.py --config configs/tier_a_v1.yaml --dry-run
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1/train.py --config configs/tier_a_v1.yaml --train --epochs 400
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]  # ~/fourcastnet  (code/tier_a/v1/)
+ROOT = HERE.parents[2]  # ~/work/fcn3-himalayas/workspace  (code/tier_a/v1/)
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
@@ -311,10 +311,10 @@ def file_md5(path: Path) -> str | None:
 
 def freeze_snapshot() -> dict:
     paths = {
-        "tier_a_v0_results": expand("~/fourcastnet/runs/phase0/tier_a/v0/tier_a_v0_results.json"),
-        "tier_a_v0_1_results": expand("~/fourcastnet/runs/phase0/tier_a/v0_1/tier_a_v0_1_results.json"),
-        "g0_verifying": expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        "tier0_holdout": expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        "tier_a_v0_results": expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0/tier_a_v0_results.json"),
+        "tier_a_v0_1_results": expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1/tier_a_v0_1_results.json"),
+        "g0_verifying": expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        "tier0_holdout": expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
     }
     return {k: {"path": str(p), "md5": file_md5(p), "mtime": (p.stat().st_mtime if p.exists() else None)} for k, p in paths.items()}
 
@@ -322,10 +322,10 @@ def freeze_snapshot() -> dict:
 def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
     out_r = out_dir.resolve()
     forbidden = [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0_1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1"),
     ]
     for p in forbidden:
         pr = p.resolve()
@@ -333,14 +333,14 @@ def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
             raise RuntimeError(f"refusing to write into frozen path {p}")
         if p.is_file() and not p.exists():
             raise RuntimeError(f"forbidden artifact missing: {p}")
-    v1 = expand("~/fourcastnet/runs/phase0/tier_a/v1")
+    v1 = expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1")
     if out_r != v1.resolve() and not str(out_r).startswith(str(v1.resolve())):
         # allow only v1 output dir
         if "tier_a/v1" not in str(out_r):
             raise RuntimeError(f"v1-reg must write under runs/phase0/tier_a/v1/ (got {out_r})")
     for p in [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
     ]:
         if not p.exists():
             raise RuntimeError(f"forbidden artifact missing (do not recreate casually): {p}")
@@ -808,8 +808,8 @@ def main() -> int:
                 "raw_val_reference": raw_120,
                 "rule": "val +120h t2m RMSE <= raw (hard); v0/v0.1 grandfathered",
             },
-            "compare_v0": maybe_load_compare("v0", expand("~/fourcastnet/runs/phase0/tier_a/v0/tier_a_v0_results.json")),
-            "compare_v0_1": maybe_load_compare("v0_1", expand("~/fourcastnet/runs/phase0/tier_a/v0_1/tier_a_v0_1_results.json")),
+            "compare_v0": maybe_load_compare("v0", expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0/tier_a_v0_results.json")),
+            "compare_v0_1": maybe_load_compare("v0_1", expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1/tier_a_v0_1_results.json")),
             "gates": gates,
             "elapsed_s": elapsed,
             "freeze_after": freeze_after,

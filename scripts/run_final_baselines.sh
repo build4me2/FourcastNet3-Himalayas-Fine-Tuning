@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # FINAL baselines: stage pairs → score → thick2 bridge. EVAL ONLY.
 set -euo pipefail
-cd ~/fourcastnet
-PY=~/fcn3-venv/bin/python
+cd ~/work/fcn3-himalayas/workspace
+PY=~/work/fcn3-himalayas/venv/bin/python
 CFG=configs/final_eval_baselines.yaml
 LOGDIR=logs/final_eval
 mkdir -p "$LOGDIR" runs/phase0/final_eval data/final_eval_ics

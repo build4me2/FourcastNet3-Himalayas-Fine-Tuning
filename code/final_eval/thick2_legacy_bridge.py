@@ -47,7 +47,7 @@ def md5(path: Path) -> str:
 def score_bridge(cfg_path: Path, ckpt_path: Path, out: Path, device_name: str) -> int:
     import torch
 
-    joint_dir = expand("~/fourcastnet/code/tier_a/v1_3_joint")
+    joint_dir = expand("~/work/fcn3-himalayas/workspace/code/tier_a/v1_3_joint")
     if str(joint_dir) not in sys.path:
         sys.path.insert(0, str(joint_dir))
     from dataset import build_loaders, expand as dexpand  # noqa: E402
@@ -172,12 +172,12 @@ def main() -> int:
     )
     ap.add_argument(
         "--config",
-        default="~/fourcastnet/configs/tier_a_v1_3_joint.yaml",
+        default="~/work/fcn3-himalayas/workspace/configs/tier_a_v1_3_joint.yaml",
     )
     ap.add_argument("--ckpt", default=None)
     ap.add_argument(
         "--out",
-        default="~/fourcastnet/runs/phase0/final_eval/thick2_legacy_bridge.json",
+        default="~/work/fcn3-himalayas/workspace/runs/phase0/final_eval/thick2_legacy_bridge.json",
     )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--write-stub", action="store_true")
@@ -188,7 +188,7 @@ def main() -> int:
     cfg_path = expand(args.config)
     ckpt = expand(
         args.ckpt
-        or "~/fourcastnet/runs/phase0/tier_a/v1_3_joint/best_residual.pt"
+        or "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_3_joint/best_residual.pt"
     )
     out = expand(args.out)
 

@@ -66,7 +66,7 @@ final_g1_candidate_pass = A ∧ B ∧ C
 Independent verify used `metrics.*.rmse_tier_a` / `wind_vector.*.lead_mean` against bars floats (not only JSON pre-echoed pass flags). IC id lists byte-equal to locked protocol JSON.  
 (source: `FINAL_RESIDUAL_V0_CALL.md`, `FINAL_EVAL_BARS_CALL.md`)
 
-## 4. Code map (Spark `~/fourcastnet`)
+## 4. Code map (Spark `~/work/fcn3-himalayas/workspace`)
 
 | Path | Role |
 | --- | --- |

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 
-DEFAULT_ROOT = Path.home() / "fourcastnet" / "models" / "fourcastnet3"
+DEFAULT_ROOT = Path.home() / "work" / "fcn3-himalayas" / "workspace" / "models" / "fourcastnet3"
 
 
 def main() -> int:
