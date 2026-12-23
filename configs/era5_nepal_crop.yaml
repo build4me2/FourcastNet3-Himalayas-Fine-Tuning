@@ -20,11 +20,11 @@ time:
   # 6-hourly synoptic
 
 paths:
-  root: /home/chandmanisha00/fourcastnet
-  raw_dir: /home/chandmanisha00/fourcastnet/data/era5/raw
-  monthly_dir: /home/chandmanisha00/fourcastnet/data/era5/monthly
-  log_dir: /home/chandmanisha00/fourcastnet/logs
-  state_file: /home/chandmanisha00/fourcastnet/data/era5/download_state.json
+  root: /home/chandmanisha00/work/fcn3-himalayas/workspace
+  raw_dir: /home/chandmanisha00/work/fcn3-himalayas/workspace/data/era5/raw
+  monthly_dir: /home/chandmanisha00/work/fcn3-himalayas/workspace/data/era5/monthly
+  log_dir: /home/chandmanisha00/work/fcn3-himalayas/workspace/logs
+  state_file: /home/chandmanisha00/work/fcn3-himalayas/workspace/data/era5/download_state.json
 
 cds:
   dataset_single: reanalysis-era5-single-levels

@@ -9,14 +9,14 @@ if not bak.exists():
     bak.write_text(p.read_text())
 t = p.read_text()
 
-old_doc = """Usage (from ~/fourcastnet):
-  ~/fcn3-venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1.yaml --dry-run
-  ~/fcn3-venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1.yaml --train --epochs 400
+old_doc = """Usage (from ~/work/fcn3-himalayas/workspace):
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1.yaml --dry-run
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1.yaml --train --epochs 400
 """
-new_doc = """Usage (from ~/fourcastnet):
-  ~/fcn3-venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1.yaml --dry-run
-  ~/fcn3-venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1.yaml --train --epochs 400
-  ~/fcn3-venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1_expand.yaml --eval-only \\
+new_doc = """Usage (from ~/work/fcn3-himalayas/workspace):
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1.yaml --dry-run
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1.yaml --train --epochs 400
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_1/train.py --config configs/tier_a_v1_1_expand.yaml --eval-only \\
       --pairs-dir runs/phase0/tier0_holdout_expand/pairs \\
       --out-dir runs/phase0/tier_a/v1_1_expand \\
       --ckpt runs/phase0/tier_a/v1_1/best_residual.pt
@@ -28,24 +28,24 @@ t = t.replace(old_doc, new_doc, 1)
 old_assert = '''def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
     out_r = out_dir.resolve()
     forbidden = [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0_1"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1"),
     ]
     for p in forbidden:
         pr = p.resolve()
         if out_r == pr or (pr.exists() and (out_r == pr or str(out_r).startswith(str(pr) + "/"))):
             raise RuntimeError(f"refusing to write into frozen path {p}")
-    allowed = expand("~/fourcastnet/runs/phase0/tier_a/v1_1").resolve()
+    allowed = expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1").resolve()
     if out_r != allowed and not str(out_r).startswith(str(allowed) + "/"):
         raise RuntimeError(f"v1.1 must write under runs/phase0/tier_a/v1_1/ (got {out_r})")
     for p in [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1/tier_a_v1_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1/tier_a_v1_results.json"),
     ]:
         if not p.exists():
             raise RuntimeError(f"forbidden artifact missing (do not recreate casually): {p}")
@@ -54,19 +54,19 @@ old_assert = '''def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
 new_assert = '''def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
     out_r = out_dir.resolve()
     forbidden = [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0_1"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1"),
     ]
     for p in forbidden:
         pr = p.resolve()
         if out_r == pr or (pr.exists() and (out_r == pr or str(out_r).startswith(str(pr) + "/"))):
             raise RuntimeError(f"refusing to write into frozen path {p}")
-    thin = expand("~/fourcastnet/runs/phase0/tier_a/v1_1").resolve()
-    expand_root = expand("~/fourcastnet/runs/phase0/tier_a/v1_1_expand").resolve()
+    thin = expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1").resolve()
+    expand_root = expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1_expand").resolve()
     allowed_roots = [thin, expand_root]
     ok = any(out_r == a or str(out_r).startswith(str(a) + "/") for a in allowed_roots)
     if not ok:
@@ -80,9 +80,9 @@ new_assert = '''def assert_no_overwrite(out_dir: Path, cfg: dict) -> None:
                 f"expand zero-shot must write under v1_1_expand/ (got {out_r}); thin v1_1/ is frozen"
             )
     for p in [
-        expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1/tier_a_v1_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout/tier0_holdout_metrics.json"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1/tier_a_v1_results.json"),
     ]:
         if not p.exists():
             raise RuntimeError(f"forbidden artifact missing (do not recreate casually): {p}")
@@ -233,7 +233,7 @@ new_mode = '''    if args.eval_only:
     if mode == "eval_only":
         ckpt_path = expand(
             args.ckpt
-            or "~/fourcastnet/runs/phase0/tier_a/v1_1/best_residual.pt"
+            or "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1/best_residual.pt"
         )
         if not ckpt_path.is_file():
             print(f"ERROR: frozen ckpt missing: {ckpt_path}", file=sys.stderr)
@@ -283,7 +283,7 @@ new_report_update = '''    expand_tier0 = None
     expand_holdp = expand(
         cfg.get("data", {}).get(
             "holdout_metrics",
-            "~/fourcastnet/runs/phase0/tier0_holdout_expand/tier0_holdout_expand_metrics.json",
+            "~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout_expand/tier0_holdout_expand_metrics.json",
         )
     )
     if expand_holdp.is_file():
@@ -306,7 +306,7 @@ new_report_update = '''    expand_tier0 = None
             "status": status,
             "zero_shot": bool(mode == "eval_only"),
             "holdout_expand": "v1" if mode == "eval_only" else None,
-            "provisional_years": True,
+            "provisional_years": False,
             "ckpt": str(ckpt_path) if mode == "eval_only" else train_info.get("best_ckpt"),
             "device": str(device),
 '''

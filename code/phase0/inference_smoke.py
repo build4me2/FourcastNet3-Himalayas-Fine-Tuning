@@ -2,7 +2,7 @@
 """Phase 0 — frozen FCN3 inference smoke (real Earth2Studio path).
 
 Runs 4-member × 16-step Nepal-box crop rollout with frozen weights from the
-local package at ~/fourcastnet/models/fourcastnet3 (best_ckpt_mp0.tar).
+local package at ~/work/fcn3-himalayas/workspace/models/fourcastnet3 (best_ckpt_mp0.tar).
 No train / no backprop.
 
 IC: Earth2Studio Random datasource on the model 721×1440 grid. Regional ERA5
@@ -96,7 +96,7 @@ def run_inference(cfg: dict, report: dict) -> None:
     smoke = cfg.get("inference_smoke", {})
     n_members = int(smoke.get("ensemble_members", 4))
     n_steps = int(smoke.get("steps", 16))
-    out_dir = Path(smoke.get("output_dir", "~/fourcastnet/data/cache/phase0_infer")).expanduser()
+    out_dir = Path(smoke.get("output_dir", "~/work/fcn3-himalayas/workspace/data/cache/phase0_infer")).expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
     preview_names = list(smoke.get("variables_preview", ["t2m", "u10m", "v10m", "tcwv", "z500", "t850"]))
     box = cfg["region"]["lat_lon_box"]
@@ -277,7 +277,7 @@ def main() -> int:
     ap.add_argument(
         "--config",
         type=Path,
-        default=Path.home() / "fourcastnet" / "configs" / "phase0_nepal_box.yaml",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "configs" / "phase0_nepal_box.yaml",
     )
     ap.add_argument("--dry-run", action="store_true", help="Only validate config + imports")
     args = ap.parse_args()

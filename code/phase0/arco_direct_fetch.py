@@ -45,10 +45,20 @@ def hours_since_1900(dt: datetime) -> int:
 
 
 def open_arco_group():
+    """Open ARCO zarr via *synchronous* anonymous GCS.
+
+    gcsfs defaults to a process-global asyncio loop. Under ProcessPoolExecutor
+    (esp. fork start method) that loop/session state deadlocks workers on
+    futex_do_wait with idle HTTPS sockets and zero npy writes. Force
+    asynchronous=False so each process uses blocking I/O only.
+    """
     import fsspec
     import zarr
 
-    mapper = fsspec.get_mapper(ARCO_ZARR, token="anon")
+    # strip gs:// for filesystem.get_mapper
+    root = ARCO_ZARR[5:] if ARCO_ZARR.startswith("gs://") else ARCO_ZARR
+    fs = fsspec.filesystem("gcs", token="anon", asynchronous=False)
+    mapper = fs.get_mapper(root)
     return zarr.open_group(mapper, mode="r")
 
 

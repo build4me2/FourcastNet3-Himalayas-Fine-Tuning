@@ -26,7 +26,7 @@
 ## 3. ERA5 coverage audit
 
 Audit stamp in file: **2026-09-22T01:12:14.392779+00:00** (UTC).  
-Raw dir (Spark): `~/fourcastnet/data/era5/raw`. Window **1980-01 → 2026-09**.
+Raw dir (Spark): `~/work/fcn3-himalayas/workspace/data/era5/raw`. Window **1980-01 → 2026-09**.
 
 | Metric | Value |
 | --- | ---: |

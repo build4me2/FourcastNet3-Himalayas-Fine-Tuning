@@ -43,7 +43,7 @@ def fcn3_channels() -> list[str]:
     """Canonical 72-channel order (matches models/fourcastnet3/config.json channel_names
     and earth2studio.models.px.fcn3.VARIABLES). Prefer local config, fall back to package.
     """
-    local = Path("~/fourcastnet/models/fourcastnet3/config.json").expanduser()
+    local = Path("~/work/fcn3-himalayas/workspace/models/fourcastnet3/config.json").expanduser()
     if local.is_file():
         cfg = json.loads(local.read_text())
         names = list(cfg.get("channel_names") or [])
@@ -365,7 +365,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument(
         "--config",
-        default=str(Path("~/fourcastnet/configs/g0_ics.yaml").expanduser()),
+        default=str(Path("~/work/fcn3-himalayas/workspace/configs/g0_ics.yaml").expanduser()),
         help="YAML listing ≥8 IC dates + region rationale",
     )
     ap.add_argument("--out-dir", default=None, help="Override out_dir from config")
@@ -383,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"config missing: {cfg_path}", file=sys.stderr)
         return 2
     cfg = load_cfg(cfg_path)
-    out_dir = Path(args.out_dir or cfg.get("out_dir") or "~/fourcastnet/data/g0_ics").expanduser()
+    out_dir = Path(args.out_dir or cfg.get("out_dir") or "~/work/fcn3-himalayas/workspace/data/g0_ics").expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
     source = args.source or cfg.get("source") or "arco"
 

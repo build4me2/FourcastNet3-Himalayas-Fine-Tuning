@@ -32,10 +32,10 @@ Modes
 
 Usage
 -----
-  cd ~/fourcastnet
-  ~/fcn3-venv/bin/python code/phase0/tier0_bias.py --help
-  ~/fcn3-venv/bin/python code/phase0/tier0_bias.py --dry-run
-  ~/fcn3-venv/bin/python code/phase0/tier0_bias.py --smoke
+  cd ~/work/fcn3-himalayas/workspace
+  ~/work/fcn3-himalayas/venv/bin/python code/phase0/tier0_bias.py --help
+  ~/work/fcn3-himalayas/venv/bin/python code/phase0/tier0_bias.py --dry-run
+  ~/work/fcn3-himalayas/venv/bin/python code/phase0/tier0_bias.py --smoke
 """
 from __future__ import annotations
 
@@ -687,17 +687,17 @@ def _fmt(x) -> str:
 def check_paths(cfg: dict) -> dict:
     data = cfg.get("data", {})
     out = {
-        "orography": expand(data.get("orography", "~/fourcastnet/models/fourcastnet3/orography.nc")),
-        "land_mask": expand(data.get("land_mask", "~/fourcastnet/models/fourcastnet3/land_mask.nc")),
-        "output_dir": expand(data.get("output_dir", cfg.get("output_dir", "~/fourcastnet/runs/phase0/tier0"))),
+        "orography": expand(data.get("orography", "~/work/fcn3-himalayas/workspace/models/fourcastnet3/orography.nc")),
+        "land_mask": expand(data.get("land_mask", "~/work/fcn3-himalayas/workspace/models/fourcastnet3/land_mask.nc")),
+        "output_dir": expand(data.get("output_dir", cfg.get("output_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/tier0"))),
         "elevation_mask_out": expand(
-            data.get("elevation_mask", "~/fourcastnet/data/masks/w_R_elevation.nc")
+            data.get("elevation_mask", "~/work/fcn3-himalayas/workspace/data/masks/w_R_elevation.nc")
         ),
-        "infer_dir": expand(data.get("infer_dir", "~/fourcastnet/data/cache/phase0_infer")),
-        "forecast_zarr": expand(data.get("forecast_zarr", "~/fourcastnet/data/cache/phase0_infer/forecast.zarr")),
-        "target_zarr": expand(data.get("target_zarr", "~/fourcastnet/data/era5/target_crop.zarr")),
-        "pairs_dir": expand(data.get("pairs_dir", "~/fourcastnet/runs/phase0/tier0/pairs")),
-        "era5_raw_dir": expand(data.get("era5_raw_dir", "~/fourcastnet/data/era5/raw")),
+        "infer_dir": expand(data.get("infer_dir", "~/work/fcn3-himalayas/workspace/data/cache/phase0_infer")),
+        "forecast_zarr": expand(data.get("forecast_zarr", "~/work/fcn3-himalayas/workspace/data/cache/phase0_infer/forecast.zarr")),
+        "target_zarr": expand(data.get("target_zarr", "~/work/fcn3-himalayas/workspace/data/era5/target_crop.zarr")),
+        "pairs_dir": expand(data.get("pairs_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/tier0/pairs")),
+        "era5_raw_dir": expand(data.get("era5_raw_dir", "~/work/fcn3-himalayas/workspace/data/era5/raw")),
     }
     return out
 
@@ -709,7 +709,7 @@ def main() -> int:
     ap.add_argument(
         "--config",
         type=Path,
-        default=Path.home() / "fourcastnet" / "configs" / "tier0_bias.yaml",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "configs" / "tier0_bias.yaml",
     )
     ap.add_argument("--dry-run", action="store_true", help="Validate paths/config; no fit writes")
     ap.add_argument(

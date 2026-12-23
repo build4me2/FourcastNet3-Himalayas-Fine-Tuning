@@ -238,17 +238,17 @@ def main() -> int:
     ap.add_argument(
         "--config",
         type=Path,
-        default=Path.home() / "fourcastnet" / "configs" / "tier0_bias.yaml",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "configs" / "tier0_bias.yaml",
     )
     ap.add_argument(
         "--g0-config",
         type=Path,
-        default=Path.home() / "fourcastnet" / "configs" / "g0_base.yaml",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "configs" / "g0_base.yaml",
     )
     ap.add_argument(
         "--manifest",
         type=Path,
-        default=Path.home() / "fourcastnet" / "data" / "g0_ics" / "g0_ic_manifest.json",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "data" / "g0_ics" / "g0_ic_manifest.json",
     )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--allow-gpu", action="store_true")
@@ -276,7 +276,7 @@ def main() -> int:
     seed0 = int(tcfg.get("rollout", {}).get("seed0", 333))
     out_dir = expand(
         args.pairs_dir
-        or tcfg.get("data", {}).get("pairs_dir", "~/fourcastnet/runs/phase0/tier0/pairs")
+        or tcfg.get("data", {}).get("pairs_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/tier0/pairs")
     )
     man = load_manifest(expand(args.manifest))
     ics = staged_ics(man)
@@ -332,7 +332,7 @@ def main() -> int:
         print(json.dumps(report, indent=2))
         return 3
 
-    tb_path = Path.home() / "fourcastnet" / "logs" / "tier0_crop_rollout.traceback.txt"
+    tb_path = Path.home() / "work" / "fcn3-himalayas" / "workspace" / "logs" / "tier0_crop_rollout.traceback.txt"
     man_path = out_dir / "forecast_manifest.json"
     try:
         run_crop_rollout(

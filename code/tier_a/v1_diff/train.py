@@ -6,10 +6,10 @@ path / conditioner. Target: leftover = ERA5 − (FCN3 + frozen residual mean).
 Decode: mean path + ens-mean K=4. Writes ONLY under runs/phase0/tier_a/v1_diff/.
 Do NOT overwrite v1_2b_thick2_train/ or CDS PID 611595.
 
-Usage (from ~/fourcastnet):
-  ~/fcn3-venv/bin/python code/tier_a/v1_diff/train.py \\
+Usage (from ~/work/fcn3-himalayas/workspace):
+  ~/work/fcn3-himalayas/venv/bin/python code/tier_a/v1_diff/train.py \\
       --config configs/tier_a_v1_diff.yaml --dry-run
-  PYTHONUNBUFFERED=1 ~/fcn3-venv/bin/python -u code/tier_a/v1_diff/train.py \\
+  PYTHONUNBUFFERED=1 ~/work/fcn3-himalayas/venv/bin/python -u code/tier_a/v1_diff/train.py \\
       --config configs/tier_a_v1_diff.yaml --train --allow-gpu --epochs 200
 """
 from __future__ import annotations
@@ -79,18 +79,18 @@ def file_md5(path: Path) -> str | None:
 def freeze_snapshot() -> dict:
     paths = {
         "living_best_residual": expand(
-            "~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2_train/best_residual.pt"
+            "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b_thick2_train/best_residual.pt"
         ),
         "living_results": expand(
-            "~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2_train/tier_a_v1_2b_thick2_train_results.json"
+            "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b_thick2_train/tier_a_v1_2b_thick2_train_results.json"
         ),
-        "v1_2b_best": expand("~/fourcastnet/runs/phase0/tier_a/v1_2b/best_residual.pt"),
+        "v1_2b_best": expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b/best_residual.pt"),
         "v1_2b_thick2_results": expand(
-            "~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2/tier_a_v1_2b_thick2_results.json"
+            "~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b_thick2/tier_a_v1_2b_thick2_results.json"
         ),
-        "g0_verifying": expand("~/fourcastnet/runs/phase0/g0/g0_verifying_results.json"),
+        "g0_verifying": expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0/g0_verifying_results.json"),
         "tier0_holdout_expand_v2": expand(
-            "~/fourcastnet/runs/phase0/tier0_holdout_expand_v2/tier0_holdout_expand_v2_metrics.json"
+            "~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout_expand_v2/tier0_holdout_expand_v2_metrics.json"
         ),
     }
     return {
@@ -106,25 +106,25 @@ def freeze_snapshot() -> dict:
 def assert_no_overwrite(out_dir: Path) -> None:
     out_r = out_dir.resolve()
     forbidden = [
-        expand("~/fourcastnet/runs/phase0/g0"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout_expand"),
-        expand("~/fourcastnet/runs/phase0/tier0_holdout_expand_v2"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v0_1"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_1"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_1_expand"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_2"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_2b"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2"),
-        expand("~/fourcastnet/runs/phase0/tier_a/v1_2b_thick2_train"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/g0"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout_expand"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier0_holdout_expand_v2"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v0_1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_1_expand"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b_thick2"),
+        expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_2b_thick2_train"),
     ]
     for p in forbidden:
         pr = p.resolve()
         if out_r == pr or str(out_r).startswith(str(pr) + "/"):
             raise RuntimeError(f"refusing to write into frozen path {p}")
-    allowed = expand("~/fourcastnet/runs/phase0/tier_a/v1_diff").resolve()
+    allowed = expand("~/work/fcn3-himalayas/workspace/runs/phase0/tier_a/v1_diff").resolve()
     if not (out_r == allowed or str(out_r).startswith(str(allowed) + "/")):
         raise RuntimeError(f"v1-diff must write under runs/phase0/tier_a/v1_diff/ (got {out_r})")
 

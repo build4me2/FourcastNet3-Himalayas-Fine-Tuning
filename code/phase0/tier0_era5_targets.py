@@ -116,12 +116,12 @@ def main() -> int:
     ap.add_argument(
         "--config",
         type=Path,
-        default=Path.home() / "fourcastnet" / "configs" / "tier0_bias.yaml",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "configs" / "tier0_bias.yaml",
     )
     ap.add_argument(
         "--manifest",
         type=Path,
-        default=Path.home() / "fourcastnet" / "data" / "g0_ics" / "g0_ic_manifest.json",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "data" / "g0_ics" / "g0_ic_manifest.json",
     )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--ids", default=None, help="Comma-separated IC ids")
@@ -136,9 +136,9 @@ def main() -> int:
     if "tcwv" not in variables:
         variables = variables + ["tcwv"]
     data = cfg.get("data", {})
-    out_dir = expand(args.pairs_dir or data.get("pairs_dir", "~/fourcastnet/runs/phase0/tier0/pairs"))
+    out_dir = expand(args.pairs_dir or data.get("pairs_dir", "~/work/fcn3-himalayas/workspace/runs/phase0/tier0/pairs"))
     tgt_dir = out_dir / "targets"
-    raw_dir = expand(data.get("era5_raw_dir", "~/fourcastnet/data/era5/raw"))
+    raw_dir = expand(data.get("era5_raw_dir", "~/work/fcn3-himalayas/workspace/data/era5/raw"))
 
     man = json.loads(expand(args.manifest).read_text())
     ics = [ic for ic in man.get("ics", []) if ic.get("status") == "staged"]

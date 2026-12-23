@@ -2,7 +2,7 @@
 # Full-globe ICs only — region_* fields are selection rationale, NOT crops.
 # Nepal box (26–31N, 80–89E) must never be used as FCN3 IC.
 
-out_dir: ~/fourcastnet/data/g0_ics
+out_dir: ~/work/fcn3-himalayas/workspace/data/g0_ics
 source: arco  # earth2studio.data.ARCO → gs://gcp-public-data-arco-era5 (ERA5 final)
 init_hour_utc: 0
 grid:

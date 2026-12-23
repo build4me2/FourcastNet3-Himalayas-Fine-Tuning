@@ -68,7 +68,7 @@ Thick-2 / year-hard-lock: train **2018–2021** / val **2022** / test **2023–2
 
 ## 6. Scope boundary
 
-**In scope:** FCN3 Himalayas (Nepal box, 26–31°N / 80–89°E) residual fine-tune claim tree (this repo / Spark `~/fourcastnet`).  
+**In scope:** FCN3 Himalayas (Nepal box, 26–31°N / 80–89°E) residual fine-tune claim tree (this repo / Spark `~/work/fcn3-himalayas/workspace`).  
 **Out of scope for FCN narrative:** Idea1 glacial-lake / GEE / pre-wipe Spark archaeology (2026-09-10).  
 (source: `PROJECT_SCOPE_AND_HISTORY.md`)  
 **[CONFLICT:]** that scope file still points living → `v1_3_joint/` and `g1_claimable=false` (stale vs 2026-09-27 living). Living plan uses FINAL residual v0 + unlock call.

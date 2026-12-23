@@ -5,11 +5,11 @@ Fetches ARCO ERA5 preview vars at score leads, then streaming re-rolls frozen
 FCN3 (preview_only — no 73GB buffers) and scores online.
 
 Usage:
-  cd ~/fourcastnet
-  ~/fcn3-venv/bin/python code/phase0/g0_verifying_era5.py --dry-run
-  ~/fcn3-venv/bin/python code/phase0/g0_verifying_era5.py --fetch-global --leads 120
-  ~/fcn3-venv/bin/python code/phase0/g0_verifying_era5.py --smoke --allow-gpu
-  ~/fcn3-venv/bin/python code/phase0/g0_verifying_era5.py --full --allow-gpu
+  cd ~/work/fcn3-himalayas/workspace
+  ~/work/fcn3-himalayas/venv/bin/python code/phase0/g0_verifying_era5.py --dry-run
+  ~/work/fcn3-himalayas/venv/bin/python code/phase0/g0_verifying_era5.py --fetch-global --leads 120
+  ~/work/fcn3-himalayas/venv/bin/python code/phase0/g0_verifying_era5.py --smoke --allow-gpu
+  ~/work/fcn3-himalayas/venv/bin/python code/phase0/g0_verifying_era5.py --full --allow-gpu
 
 Do NOT kill ERA5 regional PID 611595. Avoid double GPU jobs.
 """
@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]  # ~/fourcastnet
+ROOT = HERE.parents[1]  # ~/work/fcn3-himalayas/workspace
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
@@ -776,12 +776,12 @@ def main() -> int:
     ap.add_argument(
         "--config",
         type=Path,
-        default=Path.home() / "fourcastnet" / "configs" / "g0_base.yaml",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "configs" / "g0_base.yaml",
     )
     ap.add_argument(
         "--manifest",
         type=Path,
-        default=Path.home() / "fourcastnet" / "data" / "g0_ics" / "g0_ic_manifest.json",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "data" / "g0_ics" / "g0_ic_manifest.json",
     )
     ap.add_argument("--leads", type=str, default="120,240,360")
     ap.add_argument("--dry-run", action="store_true")
@@ -790,7 +790,7 @@ def main() -> int:
     ap.add_argument(
         "--out",
         type=Path,
-        default=Path.home() / "fourcastnet" / "data" / "g0_verify",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "data" / "g0_verify",
     )
     ap.add_argument("--smoke", action="store_true", help="1 IC, leads to +120h, 2 members")
     ap.add_argument("--full", action="store_true", help="8 IC × 4 mem × 60 steps")
@@ -801,7 +801,7 @@ def main() -> int:
     ap.add_argument(
         "--results-json",
         type=Path,
-        default=Path.home() / "fourcastnet" / "runs" / "phase0" / "g0" / "g0_verifying_results.json",
+        default=Path.home() / "work" / "fcn3-himalayas" / "workspace" / "runs" / "phase0" / "g0" / "g0_verifying_results.json",
     )
     ap.add_argument("--skip-fetch", action="store_true", help="Score only; ERA5 must exist")
     ap.add_argument("--force-refetch", action="store_true")
